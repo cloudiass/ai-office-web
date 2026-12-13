@@ -30,43 +30,10 @@
         </div>
       </header>
 
-      <nav class="tabs" role="tablist" aria-label="AI 비서실 탭">
-        <button class="tab" data-tab="office" role="tab" aria-selected="false" type="button">
-          비서실 지시
-        </button>
-        <button class="tab is-active" data-tab="room" role="tab" aria-selected="true" type="button">
-          에이전트 채팅방
-        </button>
-      </nav>
-
-      <!-- 탭 1: 비서실 지시 -->
-      <section id="tab-office" class="panel" role="tabpanel" hidden>
-        <div class="card">
-          <span class="label" id="target-label">대상</span>
-          <div class="segmented" id="office-target" role="group" aria-labelledby="target-label">
-            <button class="seg is-active" data-target="pickle" type="button">피클AI</button>
-            <button class="seg" data-target="muse" type="button">메타 뮤즈</button>
-          </div>
-          <label class="label" for="office-input">지시 · 질문</label>
-          <textarea
-            id="office-input"
-            rows="3"
-            placeholder="한 번만 물어볼 내용을 적어 주세요."
-          ></textarea>
-          <button id="office-send" class="primary-btn" type="button">보내기</button>
-        </div>
-
-        <div class="section-head">
-          <h2>받은 답변</h2>
-          <span id="office-status" class="status">받은 답변이 없어요.</span>
-        </div>
-        <div id="office-replies" class="reply-list"></div>
-      </section>
-
-      <!-- 탭 2: 에이전트 채팅방 -->
+      <!-- 에이전트 채팅방 (자동 회의) -->
       <section id="tab-room" class="panel" role="tabpanel">
         <div class="room-toolbar">
-          <span class="room-title">피클AI · 메타 뮤즈</span>
+          <span class="room-title">피클AI · 메타 뮤즈 자동 회의</span>
           <div class="toolbar-actions">
             <button id="clear-btn" class="ghost-btn" type="button">정리</button>
             <button id="undo-btn" class="ghost-btn" type="button" disabled>되돌리기</button>
@@ -77,17 +44,13 @@
         <div id="room-status" class="room-status"></div>
 
         <div class="composer">
-          <div class="mode-row" role="group" aria-label="질문 방식">
-            <button id="mode-single" class="mode is-active" type="button">💬 1회 질문</button>
-            <button id="mode-meeting" class="mode" type="button">🤝 자동 회의</button>
-          </div>
-          <div id="turn-pills" class="pills" role="group" aria-label="회의 턴 수" hidden>
+          <div id="turn-pills" class="pills" role="group" aria-label="회의 턴 수">
             <button class="pill is-active" data-turns="4" type="button">4턴</button>
             <button class="pill" data-turns="6" type="button">6턴</button>
             <button class="pill" data-turns="8" type="button">8턴</button>
           </div>
           <div class="input-row">
-            <textarea id="room-input" rows="2" placeholder="한 번만 물어볼 내용을 적어 주세요."></textarea>
+            <textarea id="room-input" rows="2" placeholder="회의 주제를 적어 주세요. (4턴 자동 회의)"></textarea>
             <button id="room-send" class="primary-btn" type="button">보내기</button>
           </div>
           <p id="mode-hint" class="hint"></p>

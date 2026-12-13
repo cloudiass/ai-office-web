@@ -22,7 +22,7 @@
     demo: false,
     tab: "room",
     target: "pickle",
-    mode: "single",
+    mode: "meeting",
     turns: 4,
     feed: [],
     officeItems: [],
@@ -237,23 +237,17 @@
     $("#login-screen").hidden = true;
     $("#app").hidden = false;
     $("#user-email").textContent = state.session ? state.session.email : "";
-    setMode(state.mode);
+    setMode("meeting");
     setTurns(state.turns);
     renderRoom();
-    renderOffice();
     startTimers();
   }
 
   // ------------------------------------------------------------------ 탭
   function setTab(tab) {
-    state.tab = tab;
-    $$(".tab").forEach((button) => {
-      const active = button.dataset.tab === tab;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    $("#tab-office").hidden = tab !== "office";
-    $("#tab-room").hidden = tab !== "room";
+    state.tab = "room";
+    const roomPanel = $("#tab-room");
+    if (roomPanel) roomPanel.hidden = false;
     startTimers();
   }
 
@@ -587,11 +581,10 @@
   }
 
   // ------------------------------------------------------------------ 입력 UI
-  function setMode(mode) {
-    state.mode = mode === "meeting" ? "meeting" : "single";
-    $("#mode-single").classList.toggle("is-active", state.mode === "single");
-    $("#mode-meeting").classList.toggle("is-active", state.mode === "meeting");
-    $("#turn-pills").hidden = state.mode !== "meeting";
+  function setMode() {
+    state.mode = "meeting";
+    const pills = $("#turn-pills");
+    if (pills) pills.hidden = false;
     updateHint();
   }
 
@@ -627,34 +620,14 @@
     } catch (error) {
       /* ignore */
     }
-    setMode("single");
+    setMode("meeting");
     setTurns(state.turns);
   }
 
   // ------------------------------------------------------------------ 이벤트
   function bindEvents() {
-    $$(".tab").forEach((button) => {
-      button.addEventListener("click", () => setTab(button.dataset.tab));
-    });
-
-    $$("#office-target .seg").forEach((button) => {
-      button.addEventListener("click", () => {
-        state.target = button.dataset.target;
-        $$("#office-target .seg").forEach((seg) => {
-          seg.classList.toggle("is-active", seg === button);
-        });
-        $("#office-input").placeholder =
-          state.target === "muse"
-            ? "메타 뮤즈에게 한 번만 물어볼 내용을 적어 주세요."
-            : "피클AI에게 한 번만 물어볼 내용을 적어 주세요.";
-      });
-    });
-
-    $("#office-send").addEventListener("click", sendOffice);
     $("#room-send").addEventListener("click", sendRoom);
 
-    $("#mode-single").addEventListener("click", () => setMode("single"));
-    $("#mode-meeting").addEventListener("click", () => setMode("meeting"));
     $$(".pill").forEach((pill) => {
       pill.addEventListener("click", () => setTurns(Number(pill.dataset.turns)));
     });
@@ -664,14 +637,11 @@
     $("#logout-btn").addEventListener("click", () => signOut(""));
     $("#demo-btn").addEventListener("click", enterDemo);
 
-    [$("#office-input"), $("#room-input")].forEach((input) => {
-      input.addEventListener("keydown", (event) => {
-        if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
-          event.preventDefault();
-          if (input.id === "office-input") sendOffice();
-          else sendRoom();
-        }
-      });
+    $("#room-input").addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+        event.preventDefault();
+        sendRoom();
+      }
     });
 
     document.addEventListener("visibilitychange", () => {
