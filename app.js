@@ -20,7 +20,7 @@
   const state = {
     session: null,
     demo: false,
-    tab: "office",
+    tab: "room",
     target: "pickle",
     mode: "single",
     turns: 4,

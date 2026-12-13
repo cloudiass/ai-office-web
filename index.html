@@ -31,16 +31,16 @@
       </header>
 
       <nav class="tabs" role="tablist" aria-label="AI 비서실 탭">
-        <button class="tab is-active" data-tab="office" role="tab" aria-selected="true" type="button">
+        <button class="tab" data-tab="office" role="tab" aria-selected="false" type="button">
           비서실 지시
         </button>
-        <button class="tab" data-tab="room" role="tab" aria-selected="false" type="button">
+        <button class="tab is-active" data-tab="room" role="tab" aria-selected="true" type="button">
           에이전트 채팅방
         </button>
       </nav>
 
       <!-- 탭 1: 비서실 지시 -->
-      <section id="tab-office" class="panel" role="tabpanel">
+      <section id="tab-office" class="panel" role="tabpanel" hidden>
         <div class="card">
           <span class="label" id="target-label">대상</span>
           <div class="segmented" id="office-target" role="group" aria-labelledby="target-label">
@@ -64,7 +64,7 @@
       </section>
 
       <!-- 탭 2: 에이전트 채팅방 -->
-      <section id="tab-room" class="panel" role="tabpanel" hidden>
+      <section id="tab-room" class="panel" role="tabpanel">
         <div class="room-toolbar">
           <span class="room-title">피클AI · 메타 뮤즈</span>
           <div class="toolbar-actions">
